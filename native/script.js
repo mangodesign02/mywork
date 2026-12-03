@@ -11,6 +11,25 @@ const sessionKey = "studio-demo-session";
 const isDemoAccount = (address, enteredPassword) =>
   address === demoEmail && enteredPassword === demoPassword;
 
+function showConfetti() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  form.querySelector(".confetti")?.remove();
+
+  const confetti = document.createElement("span");
+  confetti.className = "confetti";
+  confetti.textContent = "✦ ✧ ✦ ✧ ✦";
+  confetti.setAttribute("aria-hidden", "true");
+
+  confetti.addEventListener("animationend", () => confetti.remove(), {
+    once: true,
+  });
+
+  form.append(confetti);
+}
+
 function handleSubmit(event) {
   event.preventDefault();
 
@@ -41,7 +60,7 @@ function handleSubmit(event) {
 
   password.value = "";
   message.textContent = "Учебный вход выполнен.";
-
+  showConfetti();
   try {
     if (remember.checked) {
       localStorage.setItem(sessionKey, demoEmail);
@@ -67,3 +86,12 @@ function restoreSession() {
 form.addEventListener("submit", handleSubmit);
 form.noValidate = true;
 restoreSession();
+
+const socialButtons = form.querySelectorAll("[data-provider]");
+
+socialButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const provider = button.dataset.provider;
+    message.textContent = `Вход через ${provider} показан в демонстрационном режиме.`;
+  });
+});

@@ -142,3 +142,30 @@ input[type="checkbox"]:checked + label {
     transition: none;
   }
 }
+
+.card {
+  position: relative;
+}
+
+.confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #17614c;
+  font-size: 1.5rem;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: confetti-pop 700ms ease-out both;
+}
+
+@keyframes confetti-pop {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -64px) scale(1.25);
+  }
+}
