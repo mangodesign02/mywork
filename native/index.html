@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Форма входа</title>
   <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <header class="header">
@@ -12,7 +13,7 @@
   </header>
 
   <main class="main">
-    <form class="card" aria-labelledby="login-title" method="post">
+    <form class="card" id="login-form" aria-labelledby="login-title" method="post">
       <h1 class="card-header" id="login-title">Вход</h1>
 
       <button type="button">Войти через MAX</button>
@@ -32,7 +33,8 @@
         <label for="remember">Сохранить сессию</label>
       </div>
 
-      <button id="login-submit" type="button">Войти</button>
+      <button id="login-submit" type="submit">Войти</button>
+      <p id="form-message" role="status"></p>
     </form>
   </main>
 
