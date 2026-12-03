@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Форма входа</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="header">
+    Студия
+  </header>
+
+  <main class="main">
+    <form class="card" aria-labelledby="login-title" method="post">
+      <h1 class="card-header" id="login-title">Вход</h1>
+
+      <button type="button">Войти через MAX</button>
+      <button type="button">Войти через ВКонтакте</button>
+
+      <p>Или войдите по электронной почте</p>
+
+      <label for="email">Электронная почта</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password"
+             autocomplete="current-password" required>
+
+      <div>
+        <input id="remember" name="remember" type="checkbox">
+        <label for="remember">Сохранить сессию</label>
+      </div>
+
+      <button id="login-submit" type="button">Войти</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    подвал
+  </footer>
+</body>
+</html>
