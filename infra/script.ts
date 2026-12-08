@@ -1,15 +1,21 @@
-const form = document.querySelector("#login-form");
-const email = document.querySelector("#email");
-const password = document.querySelector("#password");
-const remember = document.querySelector("#remember");
-const message = document.querySelector("#form-message");
+import { demoEmail, validateLogin } from "./auth";
+function getElement<T extends Element>(selector: string, elementType: new () => T): T {
+  const element = document.querySelector(selector);
 
-const demoEmail = "demo@example.com";
-const demoPassword = "demo1234";
+  if (!(element instanceof elementType)) {
+    throw new Error(`Не найден нужный элемент: ${selector}`);
+  }
+
+  return element;
+}
+
+const form = getElement("#login-form", HTMLFormElement);
+const email = getElement("#email", HTMLInputElement);
+const password = getElement("#password", HTMLInputElement);
+const remember = getElement("#remember", HTMLInputElement);
+const message = getElement("#form-message", HTMLParagraphElement);
+
 const sessionKey = "studio-demo-session";
-
-const isDemoAccount = (address, enteredPassword) =>
-  address === demoEmail && enteredPassword === demoPassword;
 
 function showConfetti() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -30,31 +36,18 @@ function showConfetti() {
   form.append(confetti);
 }
 
-function handleSubmit(event) {
+function handleSubmit(event: SubmitEvent) {
   event.preventDefault();
 
-  const address = email.value.trim();
+  const error = validateLogin(
+    { email: email.value, password: password.value },
+    email.validity.typeMismatch,
+  );
 
-  if (address === "") {
-    message.textContent = "Введите электронную почту.";
-    email.focus();
-    return;
-  }
-
-  if (email.validity.typeMismatch) {
-    message.textContent = "Укажите почту в формате name@example.com.";
-    email.focus();
-    return;
-  }
-
-  if (password.value.length < 8) {
-    message.textContent = "Пароль должен содержать хотя бы 8 символов.";
-    password.focus();
-    return;
-  }
-
-  if (!isDemoAccount(address, password.value)) {
-    message.textContent = "Почта или пароль не совпадают с учебной парой.";
+  if (error) {
+    message.textContent = error.message;
+    if (error.field === "email") email.focus();
+    if (error.field === "password") password.focus();
     return;
   }
 
@@ -80,6 +73,7 @@ function restoreSession() {
       message.textContent = "Учебная сессия восстановлена.";
     }
   } catch {
+    // Если хранилище недоступно, форма работает без сохранённой сессии.
   }
 }
 
@@ -87,11 +81,12 @@ form.addEventListener("submit", handleSubmit);
 form.noValidate = true;
 restoreSession();
 
-const socialButtons = form.querySelectorAll("[data-provider]");
+const socialButtons = form.querySelectorAll<HTMLButtonElement>("button[data-provider]");
 
 socialButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const provider = button.dataset.provider;
+    if (!provider) return;
     message.textContent = `Вход через ${provider} показан в демонстрационном режиме.`;
   });
 });

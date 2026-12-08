@@ -63,7 +63,9 @@ button {
   font: inherit;
   color: inherit;
   background-color: #fff;
-  transition: background-color 160ms ease, border-color 160ms ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 input[type="checkbox"] {
