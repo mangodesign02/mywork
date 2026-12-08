@@ -1,0 +1,179 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+  background-color: #e9dfdf;
+  color: #093939;
+}
+
+.header,
+.footer {
+  padding: 16px 24px;
+  background-color: #093939;
+  color: #ece2e2;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid #c5cfcb;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+
+.card-header {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.card p {
+  margin: 4px 0;
+  color: #093939;
+}
+
+.card label {
+  font-weight: 600;
+}
+
+input[type="email"],
+input[type="password"],
+button {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #6e837b;
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  background-color: #fff;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+  accent-color: #093939;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background-color: #e8f2ed;
+}
+
+button:active {
+  border-color: #093939;
+}
+
+.card :focus-visible {
+  outline: 3px solid #093939;
+  outline-offset: 3px;
+}
+
+input[type="checkbox"]:checked + label {
+  color: #093939;
+}
+
+#login-submit {
+  background-color: #093939;
+  color: #fff;
+}
+
+#login-submit:hover {
+  background-color: #326758;
+}
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: card-appear 240ms ease-out;
+}
+
+@media (max-width: 480px) {
+  .main {
+    align-items: flex-start;
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+
+  .card input,
+  .card button {
+    transition: none;
+  }
+}
+
+.card {
+  position: relative;
+}
+
+.confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #17614c;
+  font-size: 1.5rem;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: confetti-pop 700ms ease-out both;
+}
+
+@keyframes confetti-pop {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -64px) scale(1.25);
+  }
+}
+
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
